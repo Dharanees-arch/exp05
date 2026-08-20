@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful Counter App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #ff6b6b,
+                #845ec2,
+                #00c9a7,
+                #ffc75f
+            );
+
+            background-size: 400% 400%;
+            animation: bgMove 8s infinite;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .card {
+            width: 380px;
+            padding: 40px 30px;
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #222;
+            font-size: 32px;
+        }
+
+        p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        #count {
+            font-size: 80px;
+            font-weight: bold;
+            color: #845ec2;
+            margin: 25px 0;
+            transition: 0.2s;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+        }
+
+        button:active {
+            transform: scale(0.9);
+        }
+
+        .minus,
+        .plus {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 30px;
+        }
+
+        .minus {
+            background: #ff6b6b;
+        }
+
+        .plus {
+            background: #00b894;
+        }
+
+        .reset {
+            padding: 16px 25px;
+            border-radius: 30px;
+            background: #845ec2;
+        }
+
+        #message {
+            margin-top: 25px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        @media (max-width: 450px) {
+            .card {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="icon">🔢</div>
+
+        <h1>Colorful Counter</h1>
+
+        <p>Simple • Fun • Interactive</p>
+
+        <div id="count">0</div>
+
+        <div class="buttons">
+
+            <button class="minus" onclick="decrease()">
+                −
+            </button>
+
+            <button class="reset" onclick="resetCounter()">
+                Reset
+            </button>
+
+            <button class="plus" onclick="increase()">
+                +
+            </button>
+
+        </div>
+
+        <div id="message">
+            Start counting 🚀
+        </div>
+
+    </div>
+
+    <script>
+
+        let count = 0;
+
+        const countDisplay = document.getElementById("count");
+        const message = document.getElementById("message");
+
+        function updateDisplay() {
+
+            countDisplay.textContent = count;
+
+            // Counter animation
+            countDisplay.style.transform = "scale(1.2)";
+
+            setTimeout(() => {
+                countDisplay.style.transform = "scale(1)";
+            }, 150);
+
+            // Change message
+            if (count > 0) {
+                message.textContent = "Great! Keep going 🚀";
+            }
+
+            else if (count < 0) {
+                message.textContent = "Oops! Going negative 😅";
+            }
+
+            else {
+                message.textContent = "Start counting 🚀";
+            }
+        }
+
+        function increase() {
+            count++;
+            updateDisplay();
+        }
+
+        function decrease() {
+            count--;
+            updateDisplay();
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+        }
+
+    </script>
+
+</body>
+</html>
